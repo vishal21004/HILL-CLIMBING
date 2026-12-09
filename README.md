@@ -1,7 +1,4 @@
 <h1>ExpNo 5 : Implement Simple Hill Climbing Algorithm</h1> 
-<h3>Name:             </h3>
-<h3>Register Number:             </h3>
-<H3>Aim:</H3>
 <p>Implement Simple Hill Climbing Algorithm and Generate a String by Mutating a Single Character at each iteration </p>
 <h2> Theory: </h2>
 <p>Hill climbing is a variant of Generate and test in which feedback from test procedure is used to help the generator decide which direction to move in search space.
@@ -59,3 +56,50 @@ Score: 1  Solution :  Artificial Intelligencf<br>
 Score: 1  Solution :  Artificial Intelligencf<br>
 Score: 1  Solution :  Artificial Intelligencf<br>
 Score: 0  Solution :  Artificial Intelligence<br>
+
+<h2>Program</h2>
+
+```
+import random
+import string
+
+def generate_random_solution(answer):
+    l = len(answer) 
+    return [random.choice(string.printable) for _ in range(l)]
+
+def evaluate(solution, answer):
+    print("Solution:", "".join(solution))
+    target = list(answer)
+    diff = 0
+    for i in range(len(target)):
+        s = solution[i]
+        t = target[i]
+        diff += abs(ord(s) - ord(t))
+    return diff
+
+def mutate_solution(solution):
+    ind = random.randint(0, len(solution) - 1)
+    solution[ind] = random.choice(string.printable)
+    return solution
+
+def SimpleHillClimbing():
+    answer = "Artificial Intelligence"
+    best = generate_random_solution(answer)
+    best_score = evaluate(best, answer)
+    while True:
+        print("Score:", best_score, "Solution:", "".join(best))
+        if best_score == 0:
+            break
+        new_solution = mutate_solution(list(best))
+        score = evaluate(new_solution, answer)
+        if score < best_score:
+            best = new_solution
+            best_score = score
+
+SimpleHillClimbing()
+```
+<h2>Output</h2>
+<img width="1908" height="946" alt="Screenshot 2026-10-30 100235" src="https://github.com/user-attachments/assets/37748733-822e-4ef8-85fb-6e765e87b891" />
+
+<h2>Result</h2>
+Thus,the implementation of a simple hill climbing Algorithm is successfully executed.
